@@ -9,6 +9,10 @@ an idle screen.
 - SimHub 9.x with ETS2/ATS telemetry
 - The [DevDogs Truck Simulator](https://github.com/DevilDogTG/SimHub.Plugins.TruckSimulator) SimHub plugin (`DDTruckPlugin.*` properties)
 
+Values follow the game's Regional settings (length, weight, temperature, volume, fuel consumption, pressure and
+currency) through the plugin's `Units.*` properties, 1.5.0 or newer. With an older plugin the dashboard shows metric
+units and the game's native currency.
+
 ## Layout
 
 | Path | What it is |
