@@ -28,27 +28,31 @@ for you.
 | Path | What it is |
 |---|---|
 | `src/Trucker Information/` | The dashboard folder exactly as SimHub stores it in `DashTemplates` |
-| `scripts/Install-SimHubLink.ps1` | Links SimHub's `DashTemplates\Trucker Information` to `src/Trucker Information/` |
 
 `.simhubdash` exports are not tracked; they are attached to GitHub releases here and in the packages repo.
 
-## Editing with SimHub
+## Editing
 
-SimHub's Dash Studio saves into `DashTemplates`. A directory junction there makes it save straight into this repo.
+Edit the files in `src/Trucker Information/` with a script, not in Dash Studio:
 
-1. Close SimHub.
-2. From an elevated PowerShell in the repo root:
+- `Trucker Information.djson` is one minified JSON line. Replace exact strings, check that the file still parses,
+  and never pretty-print it back.
+- The title, description and `DashboardVersion` are stored twice: in the `.djson` and in
+  `Trucker Information.djson.metadata`. Change both together.
 
-   ```powershell
-   .\scripts\Install-SimHubLink.ps1
-   ```
+Dash Studio saves into SimHub's own `DashTemplates\Trucker Information\`, not into this repo. The plugin's next
+install or update replaces that folder and keeps the old copy as `Trucker Information_<date>_<time>.zip` beside it.
 
-   SimHub's existing copy is moved to `$HOME\SimHub-DashBackups\`, not deleted.
-3. Start SimHub and edit as usual, then commit from the repo.
+## Trying a change in SimHub
 
-The junction means SimHub always shows the branch that is checked out. Close the dashboard in Dash Studio before switching branches.
+SimHub gets the dashboard the way players do: from DevDogs Truck Simulator's Settings tab (1.14.0 and newer), which
+installs it from the packages repo's channel.
 
-Don't import a `.simhubdash` of the same name while linked: SimHub would overwrite the folder, and that folder is now this repo.
+- A finished change ships as a stable release (see [Releasing](#releasing)). A problem found in game afterwards is
+  fixed in the next patch version.
+- Unfinished work that needs a real test in game goes out as a beta, `X.Y.Z-dev.N`, on the beta channel (see the end
+  of [Releasing](#releasing)). To get it, set the plugin's **Update channel** to **Pre-release** and install the
+  update from its Settings tab.
 
 ## Readable diffs
 
