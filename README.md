@@ -6,17 +6,18 @@ an idle screen.
 
 ## Requirements
 
-- SimHub 9.13.12 or newer with ETS2/ATS telemetry
+- SimHub 9.x with ETS2/ATS telemetry
 - The [DevDogs Truck Simulator](https://github.com/DevilDogTG/SimHub.Plugins.TruckSimulator) SimHub plugin (`DDTruckPlugin.*` properties)
 
 Values follow the game's Regional settings (length, weight, temperature, volume, fuel consumption, pressure and
 currency) through the plugin's `Units.*` properties, 1.5.0 or newer. With an older plugin the dashboard shows metric
 units and the game's native currency.
 
-The gear shows the names the truck's own dashboard uses (`C1`, `OD`, `R2` ...) from SimHub's
-`GameData.GearDisplayName`, 9.13.12 or newer. SimHub knows the gear names of some trucks' gearboxes; any other truck
-shows plain gear numbers until its gears are named in SimHub's ETS2/ATS game settings (Gear names). With an older
-SimHub the dashboard shows SimHub's plain gear.
+The gear is named the way the truck's own dashboard names it: crawler gears `C` (one) or `C1` `C2` (two), then
+`1`, `2`...; `OD` on Scania's Opticruise overdrive gearbox; `R` or `R1`, `R2`... for reverse. The game keeps these
+names in each gearbox's data, not in telemetry, so the dashboard recognises the gearboxes that have crawler gears by
+their gear count and first ratio (every gearbox in ETS2 and ATS 1.62). A name set in SimHub's ETS2/ATS game settings
+(Gear names, SimHub 9.13.12 or newer) takes precedence, for a modded gearbox for example.
 
 ## Install
 
