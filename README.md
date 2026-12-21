@@ -19,6 +19,12 @@ names in each gearbox's data, not in telemetry, so the dashboard recognises the 
 their gear count and first ratio (every gearbox in ETS2 and ATS 1.62). A name set in SimHub's ETS2/ATS game settings
 (Gear names, SimHub 9.13.12 or newer) takes precedence, for a modded gearbox for example.
 
+The air pressure gauge runs from the truck's emergency brake level (empty: the brakes lock) to its full tank. The game
+does not report how much the tank holds, so the DevDogs plugin learns it for each truck model and keeps it after
+SimHub restarts (`Air.TankMax`, plugin 1.18.0 or newer); it also hides the gauge for a vehicle with no air system (the
+ATS Road Trip cars). With an older plugin the gauge starts at the game's own tank (ETS2 10 bar, ATS 8.5 bar) and grows
+to the highest pressure seen while SimHub runs.
+
 ## Install
 
 1. Download `Trucker.Information.vX.Y.Z.simhubdash` from the newest `truckerinformation-v*` release in the
